@@ -1,0 +1,399 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Animated soft pastel multi-color background */
+.chat-page-bg {
+  position: relative;
+  overflow: hidden;
+  background-color: #f5f3ff;
+  background-image: linear-gradient(125deg, #eef2ff 0%, #f5f3ff 38%, #fdf2f8 70%, #ecfeff 100%);
+  background-size: 200% 200%;
+  animation: gradientShift 16s ease-in-out infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes floatBlobA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(55px, -35px, 0) scale(1.08);
+  }
+  66% {
+    transform: translate3d(-35px, 40px, 0) scale(0.94);
+  }
+}
+
+@keyframes floatBlobB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-60px, 45px, 0) scale(1.1);
+  }
+}
+
+@keyframes floatBlobC {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  40% {
+    transform: translate3d(45px, 30px, 0) scale(0.92);
+  }
+  75% {
+    transform: translate3d(-30px, -40px, 0) scale(1.06);
+  }
+}
+
+@keyframes driftUp {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(24px, -110vh, 0) scale(1.25);
+    opacity: 0;
+  }
+}
+
+.bg-blob-1 {
+  animation: floatBlobA 18s ease-in-out infinite;
+}
+
+.bg-blob-2 {
+  animation: floatBlobB 22s ease-in-out infinite;
+}
+
+.bg-blob-3 {
+  animation: floatBlobC 20s ease-in-out infinite;
+}
+
+.bg-blob-4 {
+  animation: floatBlobA 25s ease-in-out infinite reverse;
+}
+
+.bg-orb {
+  animation: driftUp linear infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-page-bg,
+  .bg-blob-1,
+  .bg-blob-2,
+  .bg-blob-3,
+  .bg-blob-4,
+  .bg-orb,
+  .avatar-talking,
+  .avatar-ring,
+  .wave-bar,
+  .msg-pop-in,
+  .streaming-bubble,
+  .header-shimmer,
+  .typing-caret,
+  .send-ready,
+  .sources-reveal {
+    animation: none;
+  }
+}
+
+/* Smooth message entrance while chatting */
+@keyframes msgPopIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.msg-pop-in {
+  animation: msgPopIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Gentle bounce + glow for the bot avatar while replying */
+@keyframes avatarTalking {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -2.5px, 0) scale(1.06);
+  }
+}
+
+@keyframes ringPulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+.avatar-talking {
+  animation: avatarTalking 1.1s ease-in-out infinite;
+}
+
+.avatar-ring {
+  animation: ringPulse 1.3s ease-out infinite;
+}
+
+/* Animated voice-wave equalizer bars */
+@keyframes waveBar {
+  0%, 100% {
+    transform: scaleY(0.35);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.wave-bar {
+  transform-origin: center;
+  animation: waveBar 0.9s ease-in-out infinite;
+}
+
+.wave-bar:nth-child(2) {
+  animation-delay: 0.14s;
+}
+
+.wave-bar:nth-child(3) {
+  animation-delay: 0.28s;
+}
+
+.wave-bar:nth-child(4) {
+  animation-delay: 0.42s;
+}
+
+/* Soft glowing gradient border on the active streaming bot bubble */
+@keyframes bubbleGlow {
+  0%, 100% {
+    box-shadow: 0 4px 18px -4px rgba(99, 102, 241, 0.28), 0 0 0 1px rgba(168, 85, 247, 0.35);
+  }
+  50% {
+    box-shadow: 0 6px 22px -3px rgba(236, 72, 153, 0.32), 0 0 0 1.5px rgba(56, 189, 248, 0.45);
+  }
+}
+
+.streaming-bubble {
+  animation: bubbleGlow 2s ease-in-out infinite;
+}
+
+/* Thin rainbow shimmer sweeping under header while streaming */
+@keyframes headerShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.header-shimmer {
+  background: linear-gradient(90deg, #6366f1, #a855f7, #ec4899, #38bdf8, #6366f1);
+  background-size: 200% 100%;
+  animation: headerShimmer 1.8s linear infinite;
+}
+
+/* Blinking gradient caret at the end of live text */
+@keyframes caretBlink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+
+.typing-caret {
+  animation: caretBlink 0.75s ease-in-out infinite;
+}
+
+/* Subtle glow pulse on Send button when message is ready */
+@keyframes sendReadyGlow {
+  0%, 100% {
+    box-shadow: 0 4px 14px rgba(139, 92, 246, 0.32);
+  }
+  50% {
+    box-shadow: 0 6px 20px rgba(236, 72, 153, 0.45);
+  }
+}
+
+.send-ready {
+  animation: sendReadyGlow 2.2s ease-in-out infinite;
+}
+
+/* Smooth reveal for note sources panel */
+@keyframes sourcesReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.sources-reveal {
+  animation: sourcesReveal 0.22s ease-out both;
+}
+
+/* Clean custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Friendly typing bounce dots */
+@keyframes bounceDot {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.typing-dot {
+  animation: bounceDot 1.2s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* Simple clean markdown styles for bot replies */
+.bot-markdown {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: #1f2937;
+}
+
+.bot-markdown > *:first-child {
+  margin-top: 0;
+}
+
+.bot-markdown > *:last-child {
+  margin-bottom: 0;
+}
+
+.bot-markdown p {
+  margin: 0.5rem 0;
+}
+
+.bot-markdown ul,
+.bot-markdown ol {
+  margin: 0.5rem 0;
+  padding-left: 1.35rem;
+}
+
+.bot-markdown ul {
+  list-style-type: disc;
+}
+
+.bot-markdown ol {
+  list-style-type: decimal;
+}
+
+.bot-markdown li {
+  margin: 0.25rem 0;
+}
+
+.bot-markdown strong {
+  font-weight: 600;
+  color: #111827;
+}
+
+.bot-markdown code {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  background-color: #f3e8ff;
+  color: #6b21a8;
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.3rem;
+}
+
+.bot-markdown pre {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  background-color: #0f172a;
+  color: #e2e8f0;
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  overflow-x: auto;
+  margin: 0.65rem 0;
+}
+
+.bot-markdown pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+.bot-markdown h1,
+.bot-markdown h2,
+.bot-markdown h3 {
+  font-weight: 600;
+  color: #111827;
+  margin-top: 0.9rem;
+  margin-bottom: 0.35rem;
+}
+
+.bot-markdown a {
+  color: #6366f1;
+  text-decoration: underline;
+}
