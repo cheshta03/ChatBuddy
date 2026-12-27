@@ -170,8 +170,13 @@ export function AuthModal({ reason, currentUser, onSuccess, onClose }: AuthModal
       <div className="msg-pop-in w-full max-w-md overflow-hidden rounded-3xl border border-white bg-white shadow-2xl">
         <div className="flex items-start justify-between gap-3 border-b border-indigo-100 bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50 px-5 py-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 text-white shadow-sm">
-              <Mail className="h-5 w-5" />
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-indigo-100 bg-white shadow-sm">
+              <img
+                src="/src/assets/images/chatbuddy_logo_1798369021011.jpg"
+                alt="ChatBuddy logo"
+                referrerPolicy="no-referrer"
+                className="h-full w-full scale-[1.45] object-cover"
+              />
             </div>
             <div>
               <h2 className="text-base font-bold text-slate-900">

@@ -54,6 +54,7 @@ const EVENTS_STORAGE_KEY = 'chatbuddy_calendar_events';
 const TRIALS_STORAGE_KEY = 'chatbuddy_trials_used';
 const MAX_FREE_TRIALS = 5;
 
+const LOGO_URL = '/src/assets/images/chatbuddy_logo_1798369021011.jpg';
 const BOT_AVATAR_URL = '/src/assets/images/bot_mascot_avatar_1798364432551.jpg';
 const USER_AVATAR_URL = '/src/assets/images/user_avatar_icon_1798364431918.jpg';
 const WELCOME_BANNER_URL = '/src/assets/images/welcome_banner_art_1798364431190.jpg';
@@ -682,8 +683,18 @@ export default function App() {
 
   const historyPanel = (
     <div className="flex h-full flex-col border-r border-indigo-100/80 bg-white/75 backdrop-blur-sm">
-      <div className="flex items-center justify-between px-4 py-3.5 border-b border-indigo-100/80">
-        <span className="text-sm font-bold text-slate-900">History</span>
+      <div className="flex items-center justify-between px-4 py-3 border-b border-indigo-100/80">
+        <div className="flex items-center gap-2 min-w-0">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-indigo-100 bg-white shadow-xs">
+            <SafeAvatar
+              src={LOGO_URL}
+              alt="ChatBuddy logo"
+              className="h-full w-full scale-[1.45] object-cover"
+              fallback={<Bot className="h-4 w-4 text-indigo-600" />}
+            />
+          </div>
+          <span className="truncate text-sm font-bold text-slate-900">ChatBuddy</span>
+        </div>
         <button
           type="button"
           onClick={() => setShowMobileHistory(false)}
@@ -898,15 +909,15 @@ export default function App() {
                   />
                 )}
                 <div
-                  className={`relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-2xl border-2 border-white bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 text-white shadow-md shadow-purple-500/25 ${
+                  className={`relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-2xl border border-indigo-100 bg-white shadow-md shadow-purple-500/20 ${
                     isLoading ? 'avatar-talking' : ''
                   }`}
                 >
                   <SafeAvatar
-                    src={BOT_AVATAR_URL}
-                    alt="ChatBuddy robot mascot"
-                    className="h-full w-full object-cover"
-                    fallback={<Bot className="h-5 w-5" />}
+                    src={LOGO_URL}
+                    alt="ChatBuddy logo"
+                    className="h-full w-full scale-[1.45] object-cover"
+                    fallback={<Bot className="h-5 w-5 text-indigo-600" />}
                   />
                 </div>
               </div>
